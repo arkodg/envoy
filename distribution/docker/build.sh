@@ -64,7 +64,7 @@ config_env() {
     docker buildx create --use --name envoy-builder --platform "${DOCKER_PLATFORM}" --driver-opt "image=moby/buildkit:${BUILDKIT_VERSION}"
 }
 
-BUILD_TYPES=("" "-debug" "-contrib" "-contrib-debug" "-distroless" "-tools")
+BUILD_TYPES=("" "-debug" "-contrib" "-contrib-debug" "-distroless" "-contrib-distroless" "-tools")
 
 if [[ "$DOCKER_PLATFORM" == "linux/amd64" ]]; then
     BUILD_TYPES+=("-google-vrp")
@@ -94,7 +94,6 @@ image_tag_name () {
 
 build_args() {
     local build_type=$1 target
-
     target="${build_type/-debug/}"
     target="${target/-contrib/}"
     printf ' -f distribution/docker/Dockerfile-envoy --target %s' "envoy${target}"
